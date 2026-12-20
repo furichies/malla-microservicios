@@ -51,8 +51,10 @@ Si falta algo (`git`, `make`, `openssh-client`, `python3-venv`):
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git make openssh-client curl python3 python3-venv
+sudo apt-get install -y git make openssh-client curl python3 python3-venv python3.13-venv
 ```
+
+> En Debian 13 (`lab-contenedores`) el paquete del entorno virtual es **`python3.13-venv`**. Si al llegar al paso 6 `python3 -m venv` falla con un error de `ensurepip` o «no module named venv», instálalo con `sudo apt-get install -y python3.13-venv`.
 
 Configura tu identidad de Git con el correo de tu cuenta `tecducatio` (debe ser el correo verificado en GitHub, o el correo `noreply` de GitHub):
 
@@ -198,6 +200,15 @@ Actualiza también `servicios/tecducatio/README.md` con una línea descriptiva.
 
 ## 6. Prueba en local antes de subir
 
+En `lab-contenedores` (Debian 13), instala primero el paquete del entorno virtual si aún no lo tienes:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3.13-venv
+```
+
+Crea y activa el entorno virtual, instala dependencias y ejecuta las pruebas:
+
 ```bash
 python3 -m venv ~/venv-malla
 source ~/venv-malla/bin/activate
@@ -211,6 +222,8 @@ Debes obtener:
 
 - `✓ servicios/tecducatio: metadatos y estructura correctos`
 - `5 passed` (4 pruebas de la plantilla + tu prueba propia; si añades más, el número sube).
+
+> **Si falla `test_saludo_esta_personalizado`** con `assert 41 > 41` (o similar), no has cambiado o no has guardado `MENSAJE` en `servicios/tecducatio/app.py`: sigue teniendo el texto por defecto de la plantilla, que mide 41 caracteres. Comprueba con `grep -n MENSAJE servicios/tecducatio/app.py` y pon un mensaje propio **más largo** que `Hola desde el microservicio de Tecducatio`, por ejemplo el del paso 5. La prueba está diseñada para fallar hasta que personalices `MENSAJE` y `ciudad`; no la borres ni la cambies para saltarla. Vuelve a ejecutar `python -m pytest servicios/tecducatio/tests -q` y debe dar `5 passed`.
 
 Prueba opcional de la API a mano:
 
@@ -384,6 +397,8 @@ Cuando termines, el instructor limpiará el servicio de prueba y la cuenta `tecd
 | `Permission denied (publickey)` al hacer push | Clave SSH no registrada o agente sin clave | `ssh -T git@github.com`, añade la clave pública a `tecducatio`, `ssh-add ~/.ssh/id_ed25519`, revisa que `origin` sea `git@github.com:tecducatio/...` |
 | El PR no deja fusionar aunque el check esté verde | Invitación de colaborador sin aceptar o permisos insuficientes | Acepta la invitación; si sigue igual, pide a `furichies` que fusione |
 | El workflow está en espera | PR desde fork pendiente de aprobación | Pulsa **Approve and run workflows** si tienes permiso o avisa al instructor |
+| `test_saludo_esta_personalizado` falla con `assert 41 > 41` | `MENSAJE` sigue siendo el de la plantilla (41 caracteres) o no guardaste `app.py` | Cambia `MENSAJE` por uno propio más largo en `servicios/tecducatio/app.py`, guarda y repite `pytest`; no modifiques la prueba para saltarla |
+| `python3 -m venv` falla (ensurepip / venv) | Falta el paquete del entorno virtual en Debian 13 | `sudo apt-get install -y python3.13-venv` y repite |
 | Falla `pytest` en CI pero en local no | No subiste todos los cambios o falta tu prueba | Revisa `git status`, sube el commit corregido a la misma rama |
 | `docker: permission denied` en la VM | Usuario `devops` sin grupo docker activo en la sesión | `newgrp docker` o cierra sesión y vuelve a entrar |
 | La web no abre desde Windows en `:8088` | Abriste `localhost` en Windows en lugar de la VM | Usa `http://192.168.56.20:8088`; comprueba `make ps` en la VM |

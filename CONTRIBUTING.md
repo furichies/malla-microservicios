@@ -1,7 +1,7 @@
 # Cómo contribuir: fork, rama y pull request paso a paso
 
 Esta guía resume el flujo completo para añadir tu microservicio a
-`furichies/malla-microservicios` desde una **cuenta real de GitHub** y
+`ricardoinstructor/malla-microservicios` desde una **cuenta real de GitHub** y
 desde tu máquina **`lab-contenedores`** (192.168.56.20).
 
 ## 0. Conceptos antes de empezar
@@ -90,13 +90,13 @@ y vuelve a probar `ssh -T git@github.com`.
 
 ## 3. Fork desde la web
 
-1. Entra en <https://github.com/furichies/malla-microservicios> con tu
+1. Entra en <https://github.com/ricardoinstructor/malla-microservicios> con tu
    cuenta.
 2. Pulsa **Fork**.
 3. Deja tu usuario como *Owner*, mantén el nombre `malla-microservicios` y
    pulsa **Create fork**.
 4. Queda tu copia en `https://github.com/<tu-usuario>/malla-microservicios`
-   («forked from furichies/malla-microservicios»).
+   («forked from ricardoinstructor/malla-microservicios»).
 
 ## 4. Clonar tu fork y configurar los remotos
 
@@ -111,7 +111,7 @@ cd malla-microservicios
 git remote -v
 
 # Añade el repositorio del instructor como upstream
-git remote add upstream git@github.com:furichies/malla-microservicios.git
+git remote add upstream git@github.com:ricardoinstructor/malla-microservicios.git
 git remote -v
 ```
 
@@ -120,7 +120,7 @@ Debe quedar:
 | Remoto | URL | Uso |
 |---|---|---|
 | `origin` | `git@github.com:<tu-usuario>/malla-microservicios.git` | Tu fork: `git push` |
-| `upstream` | `git@github.com:furichies/malla-microservicios.git` | Instructor: `git fetch` / sincronizar |
+| `upstream` | `git@github.com:ricardoinstructor/malla-microservicios.git` | Instructor: `git fetch` / sincronizar |
 
 Si clonaste por HTTPS y quieres pasar a SSH, cambia la URL de `origin`:
 
@@ -170,6 +170,13 @@ Contrato completo: [`docs/CONTRATO.md`](docs/CONTRATO.md).
 
 ## 6. Probar en local
 
+En `lab-contenedores` (Debian 13), si `python3 -m venv` falla por falta de `ensurepip`, instala el paquete del entorno virtual:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3.13-venv
+```
+
 ```bash
 python3 -m venv ~/venv-malla
 source ~/venv-malla/bin/activate
@@ -184,6 +191,8 @@ python3 servicios/<tu-slug>/app.py
 curl -s http://127.0.0.1:8000/health
 curl -s http://127.0.0.1:8000/saludo
 ```
+
+> Si falla `test_saludo_esta_personalizado` con `assert 41 > 41`, `MENSAJE` sigue siendo el de la plantilla o no has guardado `app.py`: cámbialo por un mensaje propio más largo y comprueba que `ciudad` ya no es `"Mi ciudad"`. La prueba está pensada para fallar hasta personalizar; no la borres ni la modifiques para saltarla.
 
 También puedes probar el contenedor exactamente como lo hará CI:
 
@@ -214,7 +223,7 @@ git push -u origin servicio/<tu-slug>
    repositorio original → **Pull requests** → **New pull request** →
    **compare across forks**.
 2. Comprueba estos cuatro campos:
-   - **base repository**: `furichies/malla-microservicios`
+   - **base repository**: `ricardoinstructor/malla-microservicios`
    - **base**: `main`
    - **head repository**: `<tu-usuario>/malla-microservicios`
    - **compare**: `servicio/<tu-slug>`
@@ -250,7 +259,7 @@ Con tu PR ya fusionado (y los de tus compañeros), en tu `lab-contenedores`:
 
 ```bash
 cd ~
-git clone git@github.com:furichies/malla-microservicios.git malla-ejecucion
+git clone git@github.com:ricardoinstructor/malla-microservicios.git malla-ejecucion
 cd malla-ejecucion
 bash scripts/preparar-lab-contenedores.sh
 make up
