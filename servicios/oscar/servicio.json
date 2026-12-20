@@ -1,0 +1,8 @@
+{
+  "alumno": "oscar",
+  "nombre": "Oscar",
+  "github": "furichies",
+  "servicio": "api-oscar",
+  "version": "1.0",
+  "puerto": 8000
+}
