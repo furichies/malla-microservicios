@@ -71,6 +71,10 @@ La guía detallada está en [`CONTRIBUTING.md`](CONTRIBUTING.md) y en el contrat
 
 **Regla de oro:** tu PR solo puede añadir o modificar ficheros dentro de `servicios/<slug>/`. No toques `central/`, `compose.yaml`, `alumnos.json`, `scripts/`, `plantillas/` ni `.github/`. El script `crear_servicio.py` y `compose` se encargan del resto.
 
+> **No hay que ejecutar un `make up` por cada alumno.** Hay un único `Makefile` y un único `compose.yaml` en la raíz. `make up` ejecuta `scripts/generar_compose.py`, que detecta **todas** las carpetas `servicios/*/servicio.json` presentes y genera `compose.generado.yaml` con un contenedor `ms-<slug>` por servicio; después levanta la central y todos los microservicios fusionados en la red `malla-aula`. Cuando se fusiona un PR nuevo, en el clon de ejecución de cada VM se hace `git pull && make up` una vez: solo se construye el servicio nuevo y la central lo descubre automáticamente. Una tarjeta gris significa que el PR aún no está fusionado en `main` (o que tu clon no ha hecho `git pull`); una roja, que el servicio no responde o no cumple el contrato.
+
+> **¿Cuentas de GitHub?** Para preparar el repositorio no hace falta conocer de antemano el login de todos los alumnos: `alumnos.json` puede tener el campo `github` vacío. El check siempre exige que el `github` de `servicio.json` coincida con el autor real del PR; si además `alumnos.json` tiene el login, exige también esa coincidencia. Cada alumno usa su cuenta real y declara su usuario con `crear_servicio.py <slug> --github <usuario>`.
+
 ## Alumnos y carpetas
 
 | Nombre | Slug (carpeta, rama y contenedor) |

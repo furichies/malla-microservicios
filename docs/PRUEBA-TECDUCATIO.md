@@ -326,6 +326,8 @@ git push
    - la pestaña **Actions** muestra la ejecución en verde.
 
 > Si no puedes fusionar (porque GitHub no te reconoce permisos de escritura o no aparece la opción), avisa al instructor: `furichies` hará el merge y te confirmará. El objetivo de la prueba es que el PR quede fusionado.
+>
+> **Mientras el PR no esté fusionado, la central seguirá mostrando tu tarjeta en gris (pendiente)**, aunque el check esté en verde. La central solo descubre las carpetas presentes en `main` de `furichies/malla-microservicios`; un PR abierto o cerrado sin fusionar no añade `servicios/tecducatio/` a `main`. Comprueba en GitHub que el PR figura como **Merged** y que en `main` existe `servicios/tecducatio/` antes de pasar al paso 11.
 
 ---
 
@@ -342,7 +344,9 @@ bash scripts/preparar-lab-contenedores.sh
 make up
 ```
 
-La primera vez construye las imágenes (puede tardar unos minutos). Cuando termine, abre en el **navegador del host Windows**:
+La primera vez construye las imágenes (puede tardar unos minutos). `make up` se ejecuta **una sola vez** en tu VM: un único `Makefile` genera `compose.generado.yaml` con la central y un contenedor `ms-<slug>` por cada servicio fusionado en `main` (`ejemplo`, `tecducatio`, ...); no hay que ejecutar un `make up` por alumno ni tocar `Makefile`/`compose.yaml`. Si después se fusiona otro PR, bastará `git pull && make up` en `malla-ejecucion`.
+
+Cuando termine, abre en el **navegador del host Windows**:
 
 **http://192.168.56.20:8088**
 

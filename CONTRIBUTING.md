@@ -269,6 +269,23 @@ Abre desde el navegador de Windows <http://192.168.56.20:8088> (desde la VM:
 `http://localhost:8088`). Verás tu tarjeta entre las de tus compañeros. Para
 parar: `make down`.
 
+> **No hace falta un `make up` por cada alumno.** `make up` se ejecuta una vez en
+> tu VM: un único `Makefile` genera `compose.generado.yaml` con la central y un
+> contenedor `ms-<slug>` por cada carpeta `servicios/*/servicio.json` presente en
+> `main` y los arranca todos. Cuando se fusione otro PR, en `~/malla-ejecucion`
+> basta `git pull && make up` una vez; solo se construye el servicio nuevo y la
+> central actualiza las tarjetas sin `make down`. Si tu tarjeta sigue gris,
+> comprueba que el PR esté **Merged** en `main` (un PR abierto o cerrado sin
+> fusionar no añade tu carpeta) y que hayas hecho `git pull` en el clon del
+> repositorio original. Si está roja, la carpeta existe pero el contenedor no
+> responde o no cumple el contrato (`make logs`).
+
+> **Tu cuenta de GitHub:** el instructor no necesita conocer tu login antes de
+> publicar el repositorio. Tú lo declaras en `servicio.json` con
+> `crear_servicio.py <slug> --github <tu-usuario>` y abres el PR con esa misma
+> cuenta; el check exige que coincidan. Si el instructor rellena además tu login
+> en `alumnos.json`, la comprobación es más estricta.
+
 ## Errores frecuentes
 
 | Síntoma | Causa probable | Solución |
