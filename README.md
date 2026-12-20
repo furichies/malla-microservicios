@@ -90,8 +90,14 @@ La guía detallada está en [`CONTRIBUTING.md`](CONTRIBUTING.md) y en el contrat
 | Asaad | `asaad` |
 | Alfredo | `alfredo` |
 | Oscar | `oscar` |
+| Tecducatio *(solo prueba en furichies)* | `tecducatio` |
 
 Los slugs no llevan tildes ni mayúsculas. Los nombres visibles sí las conservan.
+
+> **Repositorio de pruebas:** `tecducatio` está incluido como alumno de prueba para validar
+> el flujo completo de fork, rama y pull request. No formará parte del repositorio definitivo
+> (`ricardoinstructor/malla-microservicios`). Su guía concreta está en
+> [`docs/PRUEBA-TECDUCATIO.md`](docs/PRUEBA-TECDUCATIO.md).
 
 ## Contrato del microservicio
 

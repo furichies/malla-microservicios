@@ -15,6 +15,7 @@
     {"slug": "rene", "nombre": "René", "github": ""},
     {"slug": "asaad", "nombre": "Asaad", "github": ""},
     {"slug": "alfredo", "nombre": "Alfredo", "github": ""},
-    {"slug": "oscar", "nombre": "Oscar", "github": ""}
+    {"slug": "oscar", "nombre": "Oscar", "github": ""},
+    {"slug": "tecducatio", "nombre": "Tecducatio", "github": "tecducatio"}
   ]
 }
