@@ -1,0 +1,8 @@
+{
+  "alumno": "tecducatio",
+  "nombre": "Tecducatio",
+  "github": "tecducatio",
+  "servicio": "api-tecducatio",
+  "version": "1.0",
+  "puerto": 8000
+}
