@@ -2,7 +2,7 @@
 #
 #   make up     -> genera compose.generado.yaml y levanta central + microservicios
 #   make down   -> para y elimina los contenedores
-#
+# nueva entrada
 # La central se publica en el puerto 8088. En lab-contenedores se abre desde el
 # navegador del host Windows en http://192.168.56.20:8088
 
